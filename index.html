@@ -192,7 +192,6 @@ function home(){
   <button class="big p2" onclick="go('#/prog')"><div class="em">🕌</div><h3>برنامه تا اعتکاف</h3><p>روزانه تا ۲ دی، هر روز یه تمرین</p></button>
   <div class="sec">ادامه بده 🔥</div>${continueCard()}`;
 }
- {
 function progPage(){
   const done=DAYS.filter((_,i)=>S.done["d"+(i+1)]).length;
   app.innerHTML=header(1)+`<div class="hero"><h1>🕌 برنامه تا اعتکاف</h1><p>${fa(done)} از ${fa(DAYS.length)} روز انجام شده</p></div>`+DAYS.map((d,i)=>{const n=i+1,ok=S.done["d"+n];return `<div class="panel" style="padding:12px;${ok?'opacity:.6':''}"><b>روز ${fa(n)} • ${d.date}</b><p style="margin:6px 0;font-size:14px">${d.task}</p><button class="btn ${ok?'alt':'ok'}" onclick="toggleDay(${n})">${ok?'✓ انجام شد':'انجام دادم (+۱۵ امتیاز)'}</button></div>`}).join("");
