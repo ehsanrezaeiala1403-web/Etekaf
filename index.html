@@ -1,1 +1,313 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b0b1a">
+<title>اعتکاف | مسیر رشد</title>
+<style>
+:root{--bg:#0b0b1a;--card:#15152b;--card2:#1c1c3a;--line:#2a2a52;--tx:#f2f2ff;--mute:#9a9ac4;
+--a:#7c5cff;--b:#00e0c6;--c:#ff5c8a;--gold:#ffc83d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8;
+background-image:radial-gradient(circle at 85% -10%,#3a1f8f55,transparent 45%),radial-gradient(circle at 0% 30%,#00e0c622,transparent 40%);
+background-attachment:fixed;min-height:100vh}
+#app{max-width:520px;margin:0 auto;padding:14px 14px 96px}
+h1,h2,h3{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.logo{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--b),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:30px;padding:3px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.back{background:none;border:0;color:var(--mute);font-size:14px;padding:4px 0;cursor:pointer;font-family:inherit}
+.hero{border-radius:24px;padding:22px 18px;background:linear-gradient(135deg,#7c5cff,#c04cff 55%,#ff5c8a);position:relative;overflow:hidden;margin-bottom:18px}
+.hero:after{content:"🔥";position:absolute;left:-10px;bottom:-24px;font-size:120px;opacity:.18}
+.hero h1{font-size:25px;margin-bottom:4px}
+.hero p{margin:0;opacity:.92;font-size:14px}
+.sec{font-size:16px;font-weight:700;margin:20px 0 10px}
+.big{display:block;width:100%;text-align:right;border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:12px;color:var(--tx);font-family:inherit;cursor:pointer;position:relative;overflow:hidden;transition:.15s}
+.big:active{transform:scale(.98)}
+.big .em{font-size:38px}.big h3{font-size:19px}.big p{margin:2px 0 0;font-size:13px;color:#ffffffcc}
+.big.p1{background:linear-gradient(135deg,#0f3d63,#00a7a0)}
+.big.p2{background:linear-gradient(135deg,#4a1a6b,#d63a7f)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;color:var(--tx);font-family:inherit;text-align:right;transition:.15s;position:relative}
+.cat:active{transform:scale(.97)}
+.cat .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:8px}
+.cat b{display:block;font-size:15px}.cat small{color:var(--mute);font-size:12px}
+.bar{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--a));border-radius:9px;transition:width .4s}
+.soon{position:absolute;top:8px;left:8px;font-size:10px;background:var(--gold);color:#000;border-radius:8px;padding:0 7px}
+.path{position:relative;margin-top:8px}
+.path:before{content:"";position:absolute;right:26px;top:10px;bottom:10px;width:3px;background:var(--line);border-radius:3px}
+.step{display:flex;gap:14px;align-items:center;margin-bottom:14px;position:relative;cursor:pointer}
+.dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--card2);border:3px solid var(--line);flex:none;z-index:1}
+.step.done .dot{background:linear-gradient(135deg,var(--b),#18b980);border-color:#0c8;color:#012}
+.step.now .dot{border-color:var(--a);box-shadow:0 0 0 6px #7c5cff33;animation:pulse 1.6s infinite}
+.step.lock{opacity:.45}
+.step .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;flex:1}
+.step .box b{font-size:15px}.step .box small{display:block;color:var(--mute);font-size:12px}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #7c5cff11}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.panel h3{font-size:16px;margin-bottom:6px}
+.tag{display:inline-block;background:#7c5cff33;color:#c9bbff;border-radius:10px;padding:0 10px;font-size:12px;margin-left:6px}
+.tag.g{background:#ffc83d22;color:var(--gold)}
+textarea,input[type=text]{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;color:var(--tx);padding:12px;font-family:inherit;font-size:14px;outline:none}
+textarea{min-height:100px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--a)}
+.btn{background:linear-gradient(135deg,var(--a),#a14cff);color:#fff;border:0;border-radius:14px;padding:12px 18px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-top:10px}
+.btn.alt{background:var(--card2);border:1px solid var(--line);color:var(--tx)}
+.btn.ok{background:linear-gradient(135deg,var(--b),#18b980);color:#012}
+.btn:disabled{opacity:.5}
+.chat{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-wrap}
+.msg.ai{background:var(--card2);border:1px solid var(--line);align-self:flex-start;border-bottom-right-radius:16px;border-top-right-radius:4px}
+.msg.me{background:linear-gradient(135deg,var(--a),#a14cff);align-self:flex-end;border-top-left-radius:4px}
+.row{display:flex;gap:8px}.row input{flex:1}.row .btn{width:auto;margin:0;padding:0 18px}
+.tabs{position:fixed;bottom:0;right:0;left:0;background:#0e0e22f2;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 12px;z-index:10}
+.tabs button{background:none;border:0;color:var(--mute);font-family:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.tabs button span{font-size:22px}.tabs .on{color:var(--b)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:center;padding:12px 4px}
+.stat b{font-size:20px;display:block}.stat small{color:var(--mute);font-size:12px}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;border-radius:30px;padding:8px 20px;font-weight:700;z-index:99;animation:in .3s}
+@keyframes in{from{top:-30px;opacity:0}}
+.typing{display:inline-block;animation:bl 1s infinite}@keyframes bl{50%{opacity:.3}}
+.setting{font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs" id="tabs"></nav>
 
+<script>
+/* ============ تنظیمات ============
+ AI_ENDPOINT: آدرس واسط (Worker) که کلید هوش مصنوعی را مخفی نگه می‌دارد.
+ اگر خالی باشد، «مربی آفلاین» (ساده) جواب می‌دهد. */
+const CONFIG = { AI_ENDPOINT: "" };
+
+/* ============ داده‌ها ============ */
+const PATHS = {
+  fardi: { title:"رشد فردی", em:"🧠", sub:"خودتو بساز", cats:[
+    {id:"manavi", n:"معنوی", e:"🕊️", col:"#7c5cff", d:"آرامش و ارتباط با خدا"},
+    {id:"elmi", n:"علمی", e:"🔬", col:"#00b4d8", d:"یادگیری و تمرکز"},
+    {id:"eghtesadi", n:"اقتصادی", e:"💰", col:"#ffc83d", d:"پول و فکر ثروت‌ساز"},
+    {id:"maharati", n:"مهارتی", e:"🛠️", col:"#ff7a45", d:"مهارت‌های روز"},
+    {id:"jesmi", n:"جسمی", e:"💪", col:"#18b980", d:"انرژی و سلامتی"},
+    {id:"ravani", n:"روانی", e:"🎯", col:"#ff5c8a", d:"اعتمادبه‌نفس و کنترل ذهن"}]},
+  ejtemaei: { title:"رشد اجتماعی", em:"🌍", sub:"روی دنیا اثر بذار", cats:[
+    {id:"siasi", n:"سیاسی", e:"🏛️", col:"#5e60ce", d:"تحلیل و آگاهی", soon:1},
+    {id:"farhangi", n:"فرهنگی", e:"🎭", col:"#e056fd", d:"هنر، کتاب، هویت", soon:1},
+    {id:"khedmat", n:"خدمت‌رسانی", e:"🤝", col:"#18b980", d:"کمک به دیگران", soon:1},
+    {id:"ertebat", n:"ارتباطی", e:"🗣️", col:"#00b4d8", d:"گفتگو و دوست‌یابی", soon:1},
+    {id:"resane", n:"رسانه‌ای", e:"📱", col:"#ff7a45", d:"سواد رسانه", soon:1},
+    {id:"shahrvandi", n:"شهروندی", e:"🏙️", col:"#ffc83d", d:"حقوق و مسئولیت", soon:1}]}
+};
+
+const STEPS = {
+ manavi:[
+  {t:"سکوت ۵ دقیقه‌ای", e:"🤫", xp:20, task:"۵ دقیقه گوشی رو کنار بذار و بدون هیچ کاری فقط بشین. بعدش بنویس چی تو ذهنت اومد و چه حسی داشتی؟"},
+  {t:"دفتر شکر", e:"🙏", xp:25, task:"۳ تا چیز که امروز ازشون ممنونی بنویس. یکیش باید یه چیز خیلی کوچیک باشه!"},
+  {t:"گفتگوی خودمونی با خدا", e:"💬", xp:30, task:"یه نامه کوتاه بنویس مثل حرف زدن با دوست صمیمی: از دغدغه‌ات، آرزوت و چیزی که ازش می‌ترسی."},
+  {t:"عادت ثابت معنوی", e:"🌙", xp:40, task:"یه کار معنوی کوچیک (مثلاً یه صفحه قرآن یا ۲ دقیقه دعا) انتخاب کن و برنامه‌ی ۷ روزه‌اش رو بنویس: کی و کجا انجامش میدی؟"}],
+ elmi:[
+  {t:"کشف سبک یادگیری", e:"🧩", xp:20, task:"آخرین باری که یه چیز رو خوب یاد گرفتی یادته؟ توضیح بده چی یاد گرفتی و چطوری (دیدن، شنیدن، تمرین...)."},
+  {t:"قانون ۲۵ دقیقه", e:"⏱️", xp:25, task:"یه درس یا موضوع انتخاب کن و ۲۵ دقیقه بدون حواس‌پرتی بخون. بعد بنویس چی خوندی و چقدر تمرکز داشتی (۱ تا ۱۰)."},
+  {t:"روش فاینمن", e:"🎓", xp:35, task:"یه مفهوم که تازه یاد گرفتی رو جوری توضیح بده که یه بچه ۱۰ ساله بفهمه."},
+  {t:"نقشه ۳۰ روزه یادگیری", e:"🗺️", xp:45, task:"یه چیز که میخوای تو ۳۰ روز یاد بگیری انتخاب کن و ۴ هفته‌اش رو برنامه‌ریزی کن."}],
+ eghtesadi:[
+  {t:"پولت کجا میره؟", e:"🔍", xp:20, task:"خرج‌های هفته‌ی گذشته‌ات رو تا جایی که یادته بنویس. کدوم‌ها واقعاً لازم بودن؟"},
+  {t:"قانون پس‌انداز ۱۰٪", e:"🐖", xp:25, task:"اگه ماهی چقدر پول گیرت میاد؟ ۱۰٪ش چقدره؟ یه هدف برای پس‌انداز تعیین کن."},
+  {t:"فرق نیاز و خواسته", e:"⚖️", xp:30, task:"۵ تا چیزی که اخیراً خریدی یا میخوای بخری رو بنویس و هر کدوم رو نیاز یا خواسته دسته‌بندی کن."},
+  {t:"ایده درآمد نوجوانانه", e:"💡", xp:45, task:"۳ ایده برای کسب درآمد حلال متناسب با سن و مهارتت بنویس. یکی رو انتخاب کن و بگو اولین قدمش چیه."}],
+ maharati:[
+  {t:"فهرست مهارت‌ها", e:"📋", xp:20, task:"۵ مهارتی که داری و ۳ مهارتی که میخوای داشته باشی رو بنویس."},
+  {t:"مهارت انتخابی", e:"🎯", xp:25, task:"یکی از اون مهارت‌ها رو انتخاب کن. چرا اون؟ و ۲۰ دقیقه امروز چیکار میکنی؟"},
+  {t:"پروژه کوچیک", e:"🚀", xp:40, task:"یه پروژه ۳ روزه تعریف کن که با اون مهارت چیزی بسازی. خروجی‌ش چی میشه؟"},
+  {t:"نمایش کار", e:"🏆", xp:45, task:"کارت رو به یه نفر نشون بده و بازخوردش رو اینجا بنویس. چه چیزی رو باید بهتر کنی؟"}],
+ jesmi:[
+  {t:"سلامتی رو اندازه بگیر", e:"📏", xp:20, task:"خواب، آب‌خوردن و حرکت روزانه‌ات رو بنویس. به نظرت کدوم از همه ضعیف‌تره؟"},
+  {t:"چالش ۱۰ دقیقه حرکت", e:"🏃", xp:25, task:"امروز ۱۰ دقیقه ورزش کن (هر نوعی). چی کار کردی و چه حسی داشتی؟"},
+  {t:"ساعت خواب", e:"😴", xp:30, task:"ساعت خواب و بیداری ایده‌آلت رو بنویس و ۳ مانع که جلوش رو میگیره."},
+  {t:"برنامه ۷ روزه", e:"📆", xp:40, task:"برای یه هفته برنامه‌ی ساده‌ی ورزش و تغذیه بنویس که واقعاً بتونی انجامش بدی."}],
+ ravani:[
+  {t:"نام‌گذاری احساس", e:"🎭", xp:20, task:"الان چه حسی داری؟ اسمش رو بذار، بگو از کجا اومده و چقدر قویه (۱ تا ۱۰)."},
+  {t:"صدای منتقد درونی", e:"🗯️", xp:30, task:"یه جمله منفی که معمولاً به خودت میگی رو بنویس. حالا مثل یه دوست خوب جوابش رو بده."},
+  {t:"مدیریت استرس", e:"🌬️", xp:30, task:"۵ نفس عمیق (۴ ثانیه دم، ۴ ثانیه حبس، ۶ ثانیه بازدم) بکش و بنویس چه تغییری حس کردی."},
+  {t:"ترس رو بشکن", e:"⚡", xp:45, task:"یه ترس کوچیک انتخاب کن (مثلاً حرف زدن جلوی جمع) و یه چالش کوچک برای مقابله‌اش طراحی کن."}]
+};
+
+/* ============ برنامه تا اعتکاف (۷ آذر تا ۲ دی) ============ */
+const DAYS = [
+ {date:"۷ آذر", task:"۵ دقیقه بدون گوشی بشین و بنویس امروز چه حسی داری."},
+ {date:"۸ آذر", task:"امروز قبل از خواب ۳ تا چیز که ازشون ممنونی بنویس."},
+ {date:"۹ آذر", task:"۱۰ دقیقه راه برو و بعدش بنویس ذهنت کجا بود."},
+ {date:"۱۰ آذر", task:"یه صفحه قرآن بخون یا یه آیه رو چند بار با دقت بخون."},
+ {date:"۱۱ آذر", task:"امروز ساعت خوابت رو ثابت کن و بنویس چند ساعت خوابیدی."},
+ {date:"۱۲ آذر", task:"به یکی از اطرافیانت زنگ بزن یا پیام محبت‌آمیز بفرست."},
+ {date:"۱۳ آذر", task:"یه نامه کوتاه به خدا بنویس: دغدغه‌ات، آرزوت و چیزی که ازش می‌ترسی."},
+ {date:"۱۴ آذر", task:"امروز یه کار خوب و بی‌چشم‌داشت برای یه نفر انجام بده."},
+ {date:"۱۵ آذر", task:"۲۵ دقیقه بدون حواس‌پرتی یه کتاب یا درس مفید بخون."},
+ {date:"۱۶ آذر", task:"از خودت بپرس: این هفته کدوم عادت بدم رو کم کردم؟ بنویس."},
+ {date:"۱۷ آذر", task:"۱۰ دقیقه ورزش کن و بعد بنویس چه حسی داری."},
+ {date:"۱۸ آذر", task:"۵ نفس عمیق بکش (۴ دم، ۴ حبس، ۶ بازدم) و بنویس چه تغییری حس کردی."},
+ {date:"۱۹ آذر", task:"یه صفحه قرآن یا دعا بخون و بعدش ۲ دقیقه سکوت کن."},
+ {date:"۲۰ آذر", task:"امروز به گوشی یه ساعت کمتر نگاه کن و بنویس چی کارت کردی."},
+ {date:"۲۱ آذر", task:"یه جمله منفی که به خودت میگی رو بنویس و جوابش رو مثل یه دوست بده."},
+ {date:"۲۲ آذر", task:"امروز یه کار فرهنگی یا مفید انجام بده: کتاب، فیلم یا مقاله‌ی آموزنده."},
+ {date:"۲۳ آذر", task:"۳ تا از اشتباهات این هفته رو بنویس و یه راه اصلاح برای هرکدوم."},
+ {date:"۲۴ آذر", task:"امروز برای خانواده یا دوستت یه کار کوچیک انجام بده که خوشحال بشه."},
+ {date:"۲۵ آذر", task:"یه یادداشت بنویس: چرا میخوای اعتکاف کنی و چه چیزی میخوای ببری؟"},
+ {date:"۲۶ آذر", task:"۱۵ دقیقه قرآن یا دعا و بعدش بنویس امروز چی تو دلت گذشت."},
+ {date:"۲۷ آذر", task:"وسایل اعتکاف رو لیست کن (لباس، شارژر، دفترچه، ...) و جمعشون کن."},
+ {date:"۲۸ آذر", task:"برنامه‌ی روزانه‌ی اعتکاف رو بنویس: ساعت خواب، نماز، قرآن، فکر کردن."},
+ {date:"۲۹ آذر", task:"امروز یه ساعت بدون حرف زدن یا گوشی بمون و بنویس چه فکری کردی."},
+ {date:"۳۰ آذر", task:"از خودت یه قول بگیر برای اعتکاف و روی کاغذ بنویسش."},
+ {date:"۱ دی", task:"امروز مرور کن این ۲۵ روز چی یاد گرفتی و چی عوض شد."},
+ {date:"۲ دی", task:"آماده‌ای! یه نامه‌ی کوتاه به خودت بنویس برای شروع اعتکاف."}
+];
+
+/* ============ وضعیت ============ */
+const S = JSON.parse(localStorage.getItem("eti_state")||'{"xp":0,"done":{},"answers":{},"streak":0,"last":""}');
+const save=()=>localStorage.setItem("eti_state",JSON.stringify(S));
+const level=()=>Math.floor(S.xp/100)+1;
+const ranks=["تازه‌کار","کاوشگر","جنگجو","استاد","اسطوره"];
+const rank=()=>ranks[Math.min(ranks.length-1,Math.floor(S.xp/150))];
+const doneCount=id=>STEPS[id]?STEPS[id].filter((_,i)=>S.done[id+i]).length:0;
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const go=h=>{location.hash=h};
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+
+/* ============ صفحه‌ها ============ */
+function header(back){
+  return `<div class="top">${back?`<button class="back" onclick="history.back()">→ برگشت</button>`:`<div class="logo">✦ اعتکاف</div>`}
+  <div class="chip">⭐ ${fa(S.xp)} امتیاز</div></div>`;
+}
+function home(){
+  app.innerHTML=header()+`
+  <div class="hero"><h1>سلام قهرمان! 👋</h1><p>اینجا قراره قدم‌به‌قدم بهترین نسخه‌ی خودت بشی. با مربی هوشمند، تمرین کن و امتیاز بگیر.</p></div>
+  <div class="sec">مسیرت رو انتخاب کن</div>
+  <button class="big p1" onclick="go('#/p/fardi')"><div class="em">🧠</div><h3>رشد فردی</h3><p>معنوی، علمی، اقتصادی، مهارتی و...</p></button>
+  <button class="big p2" onclick="go('#/p/ejtemaei')"><div class="em">🌍</div><h3>رشد اجتماعی</h3><p>سیاسی، فرهنگی، خدمت‌رسانی و...</p></button>
+  <button class="big p2" onclick="go('#/prog')"><div class="em">🕌</div><h3>برنامه تا اعتکاف</h3><p>روزانه تا ۲ دی، هر روز یه تمرین</p></button>
+  <div class="sec">ادامه بده 🔥</div>${continueCard()}`;
+}
+}
+function progPage(){
+  const done=DAYS.filter((_,i)=>S.done["d"+(i+1)]).length;
+  app.innerHTML=header(1)+`<div class="hero"><h1>🕌 برنامه تا اعتکاف</h1><p>${fa(done)} از ${fa(DAYS.length)} روز انجام شده</p></div>`+DAYS.map((d,i)=>{const n=i+1,ok=S.done["d"+n];return `<div class="panel" style="padding:12px;${ok?'opacity:.6':''}"><b>روز ${fa(n)} • ${d.date}</b><p style="margin:6px 0;font-size:14px">${d.task}</p><button class="btn ${ok?'alt':'ok'}" onclick="toggleDay(${n})">${ok?'✓ انجام شد':'انجام دادم (+۱۵ امتیاز)'}</button></div>`}).join("");
+}
+function toggleDay(n){const k="d"+n;if(S.done[k])return;S.done[k]=1;S.xp+=15;streakUp();save();toast("+۱۵ امتیاز! 🎉");progPage()}
+function continueCard(){
+  for(const c of PATHS.fardi.cats){const d=doneCount(c.id);if(d>0&&d<4){
+    return `<button class="cat" style="width:100%" onclick="go('#/c/${c.id}')"><b>${c.e} ${c.n}</b><small>${fa(d)} از ۴ قدم</small><div class="bar"><i style="width:${d*25}%"></i></div></button>`}}
+  return `<div class="panel" style="text-align:center">هنوز شروع نکردی! یه مسیر انتخاب کن 🚀</div>`;
+}
+function pathPage(pid){
+  const p=PATHS[pid];
+  app.innerHTML=header(1)+`<h2 style="font-size:24px">${p.em} ${p.title}</h2><p style="color:var(--mute);margin:2px 0 14px">${p.sub} — یه دسته انتخاب کن</p>
+  <div class="grid">${p.cats.map(c=>{const d=doneCount(c.id);return `
+   <button class="cat" onclick="${c.soon?`toast('به‌زودی فعال میشه 🔜')`:`go('#/c/${c.id}')`}">
+   ${c.soon?'<span class="soon">به‌زودی</span>':''}
+   <div class="ic" style="background:${c.col}33">${c.e}</div><b>${c.n}</b><small>${c.d}</small>
+   ${c.soon?'':`<div class="bar"><i style="width:${d*25}%"></i></div>`}</button>`}).join("")}</div>`;
+}
+function catPage(id){
+  const c=PATHS.fardi.cats.find(x=>x.id===id);const st=STEPS[id];
+  let cur=st.findIndex((_,i)=>!S.done[id+i]);
+  app.innerHTML=header(1)+`<div class="hero" style="background:linear-gradient(135deg,${c.col},#15152b)"><h1>${c.e} رشد ${c.n}</h1><p>${c.d} • ${fa(doneCount(id))} از ۴ قدم</p></div>
+  <div class="path">${st.map((s,i)=>{
+    const done=S.done[id+i],lock=i>cur&&cur!==-1,now=i===cur;
+    return `<div class="step ${done?'done':''} ${now?'now':''} ${lock?'lock':''}" onclick="${lock?`toast('اول قدم قبلی رو کامل کن 🔒')`:`go('#/t/${id}/${i}')`}">
+    <div class="dot">${done?'✓':lock?'🔒':s.e}</div><div class="box"><b>قدم ${fa(i+1)}: ${s.t}</b><small>+${fa(s.xp)} امتیاز</small></div></div>`}).join("")}</div>
+  ${cur===-1?`<div class="panel" style="text-align:center">🏆 این مسیر رو کامل کردی! عالی بود.</div>`:''}`;
+}
+let chatLog=[];
+function taskPage(id,i){
+  const c=PATHS.fardi.cats.find(x=>x.id===id),s=STEPS[id][i],key=id+i;
+  chatLog=[];
+  app.innerHTML=header(1)+`
+  <div class="panel"><span class="tag">${c.n}</span><span class="tag g">+${fa(s.xp)} امتیاز</span>
+  <h3 style="margin-top:10px">${s.e} ${s.t}</h3><p style="margin:6px 0 0;font-size:14px">${s.task}</p></div>
+  <div class="panel"><h3>✍️ جواب تو</h3>
+  <textarea id="ans" placeholder="اینجا بنویس... هرچی راحتی">${S.answers[key]||""}</textarea>
+  <button class="btn" id="an">🤖 تحلیل مربی هوشمند</button></div>
+  <div class="panel"><h3>💬 چت با مربی</h3><div class="chat" id="chat"></div>
+  <div class="row"><input type="text" id="q" placeholder="سوالت رو بپرس..."><button class="btn" id="send">➤</button></div>
+  <div class="setting">${CONFIG.AI_ENDPOINT?'متصل به هوش مصنوعی':'حالت آفلاین (مربی ساده)'}</div></div>
+  <button class="btn ${S.done[key]?'alt':'ok'}" id="fin">${S.done[key]?'✓ انجام شده':'✅ تمرین رو تموم کردم'}</button>`;
+  addMsg("ai",`سلام! من مربی‌ت هستم 😎\nتمرین «${s.t}» رو انجام بده، جوابت رو بنویس و دکمه‌ی تحلیل رو بزن. هر جا گیر کردی همینجا ازم بپرس.`);
+  $("#an").onclick=()=>{const a=$("#ans").value.trim();S.answers[key]=a;save();
+    if(a.length<5){toast("اول یه چیزی بنویس ✍️");return}
+    ask(`این جواب منه به تمرین: «${a}»\nتحلیلش کن و پیشنهاد بده.`,{id,i,s,a})};
+  $("#send").onclick=sendQ;$("#q").onkeydown=e=>{if(e.key==="Enter")sendQ()};
+  function sendQ(){const q=$("#q").value.trim();if(!q)return;$("#q").value="";ask(q,{id,i,s,a:$("#ans").value})}
+  $("#fin").onclick=()=>{
+    const a=$("#ans").value.trim();S.answers[key]=a;
+    if(S.done[key])return;
+    if(a.length<15){toast("جوابت یکم کوتاهه، بیشتر بنویس 🙂");return}
+    S.done[key]=1;S.xp+=s.xp;streakUp();save();toast(`+${s.xp} امتیاز! 🎉`);
+    setTimeout(()=>go('#/c/'+id),900)};
+}
+function streakUp(){const t=new Date().toDateString();if(S.last===t)return;
+  const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=t}
+function addMsg(r,t){const d=document.createElement("div");d.className="msg "+r;d.textContent=t;$("#chat").appendChild(d);d.scrollIntoView({block:"nearest"});return d}
+async function ask(text,ctx){
+  addMsg("me",text.length>120?text.slice(0,120)+"…":text);
+  const w=addMsg("ai","...");w.classList.add("typing");
+  chatLog.push({role:"user",content:text});
+  let reply;
+  try{
+    if(CONFIG.AI_ENDPOINT){
+      const r=await fetch(CONFIG.AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({messages:chatLog,context:{category:ctx.id,step:ctx.s.t,task:ctx.s.task,answer:ctx.a}})});
+      reply=(await r.json()).reply;
+    }else{await new Promise(r=>setTimeout(r,700));reply=offlineCoach(text,ctx)}
+  }catch(e){reply=offlineCoach(text,ctx)}
+  w.classList.remove("typing");w.textContent=reply;chatLog.push({role:"assistant",content:reply});
+}
+function offlineCoach(q,{s,a}){
+  const L=(a||"").length;
+  if(/(نمیدونم|کمک|گیر|چطور|چیکار)/.test(q)) return `مشکلی نیست! تمرین رو به قدم‌های کوچیک بشکن:\n۱) فقط ۲ دقیقه شروع کن\n۲) هر چی به ذهنت اومد بنویس، بدون قضاوت\n۳) بعد خودت رو اصلاح کن.\nاز کجاش گیر کردی؟`;
+  if(L<15) return "هنوز جوابت خیلی کوتاهه 🙂 چند جمله بنویس تا بتونم تحلیلش کنم. مثلاً با «من حس کردم...» شروع کن.";
+  if(L<60) return `شروع خوبیه! 👏 ولی میشه عمیق‌تر بشی. این سوال رو جواب بده: «چرا این برات مهمه؟» و «یه مثال واقعی بزن». بعد دوباره تحلیل کن.`;
+  return `آفرین، جواب خوبی نوشتی 🔥\n✅ نقطه قوت: صادقانه و مفصل نوشتی.\n💡 پیشنهاد: یه قدم عملی کوچیک برای فردا مشخص کن.\n❓ سوال: اگه بخوای فقط یه چیزش رو تغییر بدی، چی میشه؟\nبرای تحلیل دقیق‌تر، مربی هوشمند آنلاین رو فعال کن.`;
+}
+function profile(){
+  const total=Object.keys(S.done).length;
+  app.innerHTML=header()+`<h2 style="margin-bottom:12px">👤 پروفایل من</h2>
+  <div class="hero" style="background:linear-gradient(135deg,#00b4d8,#7c5cff)"><h1>${rank()}</h1><p>سطح ${fa(level())} • ${fa(S.xp%100)} از ۱۰۰ تا سطح بعد</p>
+  <div class="bar" style="background:#0004"><i style="width:${S.xp%100}%"></i></div></div>
+  <div class="stat"><div><b>${fa(S.xp)}</b><small>امتیاز</small></div><div><b>${fa(total)}</b><small>تمرین</small></div><div><b>🔥${fa(S.streak)}</b><small>روز پیاپی</small></div></div>
+  <div class="sec">پیشرفت دسته‌ها</div>
+  ${PATHS.fardi.cats.map(c=>`<div class="panel" style="padding:12px"><b>${c.e} ${c.n}</b><div class="bar"><i style="width:${doneCount(c.id)*25}%"></i></div></div>`).join("")}
+  <button class="btn alt" onclick="if(confirm('همه چیز پاک بشه؟')){localStorage.clear();location.hash='#/';location.reload()}">🗑️ شروع از صفر</button>`;
+}
+function coachPage(){
+  app.innerHTML=header()+`<h2 style="margin-bottom:8px">🤖 مربی آزاد</h2><p style="color:var(--mute);font-size:14px">هر سوالی در مورد رشد، انگیزه یا برنامه‌ریزی داری بپرس.</p>
+  <div class="panel"><div class="chat" id="chat"></div><div class="row"><input type="text" id="q" placeholder="مثلاً: چطور تنبلی رو کنار بذارم؟"><button class="btn" id="send">➤</button></div></div>`;
+  chatLog=[];addMsg("ai","سلام رفیق! چی تو ذهنته؟ 😎");
+  const f=()=>{const q=$("#q").value.trim();if(!q)return;$("#q").value="";ask(q,{id:"free",s:{t:"چت آزاد",task:""},a:""})};
+  $("#send").onclick=f;$("#q").onkeydown=e=>{if(e.key==="Enter")f()};
+}
+
+/* ============ مسیریاب ============ */
+function route(){
+  const h=location.hash||"#/";const p=h.split("/");window.scrollTo(0,0);
+  if(h==="#/"||h==="")home();
+  else if(p[1]==="p")pathPage(p[2]);
+  else if(p[1]==="c")catPage(p[2]);
+  else if(p[1]==="t")taskPage(p[2],+p[3]);
+  else if(p[1]==="prog")progPage();
+  else if(p[1]==="me")profile();
+  else if(p[1]==="ai")coachPage();
+  tabs(h);
+}
+function tabs(h){
+  const t=[["#/","🏠","خانه"],["#/p/fardi","🧠","فردی"],["#/p/ejtemaei","🌍","اجتماعی"],["#/ai","🤖","مربی"],["#/me","👤","من"]];
+  $("#tabs").innerHTML=t.map(x=>`<button class="${h===x[0]?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join("");
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
